@@ -1,3 +1,9 @@
+# 0.4.0-rc.1
+
+- 面向隔离 Living Beta 0.3 RC，要求知识 Contract 4，支持工程记录 1 和结构化 Verification 2。
+- `living-init` 通过固定 Commit 的 Bootstrap 初始化；`living-knowledge` 保留 Flow 逐分支核对和安全修订规则。
+- 三个 Skill 的正式 Schema 由所连接服务的 MCP 提供。
+
 # 0.3.0 RC candidate — 2026-11-07
 
 Unpublished Contract-3 skill candidate: complete reads, stable revisions/CAS, composition, logical needs, conditional flows, scoped evidence and MCP round trips. Public lock remains 0.2.1; this is a reviewable development candidate, without a release tag or publication.

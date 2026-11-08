@@ -2,10 +2,10 @@
 name: living-records
 description: 在接入了 Living 的工程项目中，把正常开发过程里值得长期保留的工程认知（测试观察、验证、工程问题、设计决策、研究假设、完成的成果）写成 `.living/records/` 中的结构化记录，并在用户明确要求时增量同步到 Living。适用于「把这次测试记下来」「记录这个问题 / 假设」「把最近的工程记录 MCP 连携到 Living」。不用于每句话都生成记录、不自动同步、不生成完整三层图、不替用户做决定。
 metadata:
-  version: "0.3.0"
+  version: "0.4.0-rc.1"
   bundle: "living-skills"
   living-record-contract: "1"
-  living-knowledge-contract: "3"
+  living-knowledge-contract: "4"
   living-sync-protocol: "1"
 ---
 
@@ -28,7 +28,7 @@ metadata:
 
 - 工程项目已由 Living 创建并取得 Project ID（`prj_…`，或演示项目 `demo_…`）。**Project ID 由 Living 生成，Agent 不得自行生成。**
 - 可用的 Living MCP 工具：`project_get_context`、`project_get_record_contract`、`project_validate_records`、`project_sync_records`。
-- 本地辅助命令 `living-records`：实际命令取自 `project_get_bootstrap` 返回的 `commands.records_cli`（Living 本机安装路径因机器而异，本 Skill 不写死）。在工程根目录执行，或加 `--dir <工程目录>`。
+- 本地辅助命令 `living-records` 使用 living-init 已确认的同一 Beta 0.3 RC 检出。绑定目录内执行，或加 `--dir <作者目录>`。
 
 ## 初始化（每个工程项目一次）
 
@@ -44,7 +44,7 @@ metadata:
 | 情况 | 记录类型 | 要点 |
 | --- | --- | --- |
 | 跑了一次测试 / 实际使用，看到了结果 | `observation` | `facts` 只写看到的；判断写进 `interpretations` 并注明 `by`；`verification_state` 只能是 `unverified` / `partially_verified`；写出 `unverified_aspects` 与 `generalization_limits` |
-| 按明确标准做了检查 | `verification` | `method`、`criteria`、`scope`、`result`；`pass` / `fail` / `partial` 必须有 `inspected` 的证据 |
+| 按明确标准做了检查 | `verification` | 读服务公布的 Record Schema，按实际执行范围引用证据与结果 |
 | 发现明确问题 | `issue` | `area`；`indicates_capability_failure` 说清这是否反映能力本身（前端呈现问题通常为 `false`） |
 | 形成新的研究方向 | `hypothesis` | `statement`、`proposed_by`、`validation_plan`；`possible_implications` 是条件性的，不是计划 |
 | 明确采用 / 否决方案 | `decision` | Agent 只能记 `proposed`；`accepted` / `rejected` 需要 `approval.by = "user"` 和一条 `user_statement` 证据 |
@@ -60,6 +60,10 @@ metadata:
 - **证据**：`access` 说明内容能否获取（`inline` 摘录 / `attached` 附件 / `project_local` / `external` / `unavailable`）；`inspected` 说明引用者是否真的检查过（引用 ≠ 检查）。附件放在 `.living/evidence/`，用 `local_file` 引用，同步时由 `living-records bundle` 随请求提交（Living 不读取你机器上的路径）。
 - **关联**：`links[].target` 是需求 / 策略 / 数据资源 / 决策 / 待判断事项的 ID，或另一条记录的 ID；`relation` 用 `observes`、`verifies`（仅 verification）、`affects`、`concerns`、`supports`、`challenges`、`derived_from`、`supersedes`（同类型）、`relates_to`。拿不准就不连。
 
+## 结构化 Verification
+
+通过 `project_get_record_contract` 读取 schema 2 的正式定义。只有真实执行、正式 Criterion 和可回读的精确版本都具备时才用 v2。分别核对 Requirement、Criterion 和受测 Solution 的服务端版本与场景，记录环境、源码或构建及实际数据集版本。未执行的标准不填结果；结论只引用该项适用、实际检查过的证据。单元测试、集成、MCP E2E 和业务质量分开记录，互不提升。环境或版本不可确定时保留有限范围的 v1 记录，当前验收仍是 Unknown。修订可更正同一次执行，复测新建 Record。
+
 ## 更新已有记录
 
 - 改内容时 `revision + 1` 并更新 `updated_at`；不改 `id`、`type`、`project_id`、`created_at`。
@@ -67,11 +71,11 @@ metadata:
 
 ## 同步（仅在用户明确要求时）
 
-用户说「把最近的工程记录 MCP 连携到 Living」或「把最近的项目工程知识 MCP 连携到 Living」时，两者走同一个流程：一次授权覆盖所有待同步的记录、知识对象（`.living/knowledge/`）和构建 Run，不需要逐项确认。
+工程记录和项目知识使用同一同步流程。按用户授权选择记录、知识对象和调查 Run；同一范围内的变更可在一次原子批次提交。
 
 1. `living-records status` —— 依据 ID + revision + 内容哈希与上次回执比对（不看文件修改时间），分别列出记录、知识与 Run 的 new / changed / needs_revision_bump / invalid。先修正本地错误。
-2. 含 Knowledge 新增/修订时先按 living-knowledge 完整读取并保留 baseline，使用 `bundle --base-file <baseline.json> --knowledge-contract 3 --out <payload.json>`，冲突时重新读取并协调。仅记录使用 `living-records bundle --out /tmp/living-payload.json` —— 只打包新增与修改的条目（records、knowledge、construction_runs），附件内联，生成确定的 `idempotency_key`。
-3. `project_validate_records` 预检：只传 project_id、records、knowledge、construction_runs、attachments，不传同步专用 protocol_version、idempotency_key 或 user_requested。记录单独同步可按需要预检；含知识修订时必须先按 living-knowledge 的完整读取与校验流程。
+2. 含 Knowledge 新增/修订时先按 living-knowledge 完整读取并保留 baseline，使用 `bundle --base-file <baseline.json> --knowledge-contract 4 --out <payload.json>`，冲突时重新读取并协调。仅记录时用 `living-records bundle --ids <获准记录ID，以逗号分隔> --out <payload.json>`。核对包中的 ID、记录范围和附件；幂等键随包生成。
+3. `project_validate_records` 预检：只传 project_id、records、knowledge、construction_runs、attachments，不传同步专用 protocol_version、idempotency_key 或 user_requested。核对 Validate 结果与逐项错误。含知识修订时先按 living-knowledge 读取和校验。
 4. `project_sync_records`，参数取自 payload（`records`、`knowledge`、`construction_runs`、`attachments`、`idempotency_key`），并传 `user_requested: true`。
 5. 把返回的回执保存为文件，运行 `living-records apply-receipt --file <回执>`：
    - `committed` / `no_changes`：更新 `.living/sync/state.json`；
@@ -97,5 +101,5 @@ metadata:
 
 ## 兼容策略
 
-- 本 Skill 属于 `living-skills` 0.3.0 本地候选（未发布），适用于记录 `schema_version` 1 与同步协议 1。`project_get_record_contract` 返回 Living 实际支持的版本与 JSON Schema（权威定义，本仓库不复制）。字段只做向后兼容的可选扩展；不兼容变化会提升版本号，并由 Living 固定新的 Skills 版本。
+- 本 Skill 属于 `living-skills` 0.4.0-rc.1，适用于记录 `schema_version` 1、结构化 Verification 2 与同步协议 1。`project_get_record_contract` 返回 Living 实际支持的版本与 JSON Schema（权威定义，本仓库不复制）。字段只做向后兼容的可选扩展；不兼容变化会提升版本号，并由 Living 固定新的 Skills 版本。
 - 同步协议不依赖服务端文件路径：将来 Living 改为远程 HTTP MCP 时，本 Skill 的步骤不变，只是 MCP 配置不同。

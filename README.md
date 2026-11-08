@@ -1,5 +1,3 @@
-> 0.3.0 RC 候选，未发布。Coverage Review 的候选基础 Commit 为 `1693cda22df59be95600623b8f17946005246ded`；当前 RC 内容以开发分支 Commit、manifest SHA-256 及文件哈希为准。没有正式 Release Tag，Living 正式 lock 仍保持原版本。隔离安装使用 `skills-candidate`。
-
 # living-skills
 
 Living 的 Agent Skills。它们让 Claude Code / Codex 在工程项目中接入 Living、识别有依据的工程知识、积累工程记录。
@@ -12,17 +10,9 @@ Living 的 Agent Skills。它们让 Claude Code / Codex 在工程项目中接入
 
 ## 版本与兼容性
 
-当前候选为 **0.3.0（未发布）**，要求知识 Contract **3**（见 [`bundle.json`](bundle.json) 和 `manifest.json`）；三个 Skill 的版本均为 0.3.0。它仅供开发分支审阅与隔离安装，不更新 Living 正式 Skill lock。
+**0.4.0-rc.1** 要求知识 Contract **4**。Bootstrap、同步协议和本地布局为 1，支持工程记录 1 及结构化 Verification 2。三个 Skill 使用同一版本。兼容声明和文件哈希见 [bundle](bundle.json) 与 [manifest](manifest.json)。
 
-此前已发布版本 **0.2.1** 的兼容接口如下：
-
-| Living 接口 | 版本 |
-| --- | --- |
-| Bootstrap（`project_get_bootstrap`） | 1 |
-| 工程记录 Contract（`record.schema_version`） | 1 |
-| 同步协议（`protocol_version`） | 1 |
-| `.living/` 本地布局 | 1 |
-| 知识 Contract（`.living/knowledge/`、Construction Run、角色与能力边界） | 2 |
+Workspace 通过独立的 Contract 4 Skill Lock 固定本候选。隔离 RC 服务使用 `project_get_bootstrap` 安装。开发 Pilot 使用本地候选，现有 Beta 0.2 服务继续使用自身的旧锁。发布 RC 标签与启用生产服务是独立操作。
 
 权威 Schema 在 Living 本身（MCP `project_get_record_contract`），本仓库不维护另一份正式 JSON Schema。
 
@@ -56,8 +46,4 @@ node scripts/build-manifest.mjs --check   # 检查 manifest 是否最新、命�
 - Living 只安装它固定的 Commit。已发布的版本（例如 v0.1.0）不会被改写；Living 0.1.1 仍然安装 v0.1.0。
 - 0.2.0 起 `requires` 增加 `knowledge_contract`；0.2.1 要求知识 Contract 2（Living 0.1.3 起，Living 0.1.3 也接受 Contract 1 的旧知识）。Living 0.1.2 之前的安装器不会读取 0.2.0；Living 0.1.2 把缺少 `knowledge_contract` 的旧版本视为不兼容，并在下一次初始化时升级未修改的 Skills。
 
-## 0.3.0 RC Review
-
-本候选加入 Coverage Review：按稳定 Task ID 分开报告实现关系、结构化数据要求、资源映射、Unknown 与有来源的计划；Constraint 仅通过显式 applies_to。区分逻辑信息要求（requires_data 语义）、实际 uses 与明确 needs。历史执行日期、本次来源复核日期和当前未验证能力分别说明。
-
-本轮验证范围与后续发布路径见 [RC-REVIEW.md](RC-REVIEW.md)。未创建 Tag、发布 Skill 或更新 Living 正式 lock。
+早期 Contract 3 候选的历史审阅见 [RC-REVIEW.md](RC-REVIEW.md)。
