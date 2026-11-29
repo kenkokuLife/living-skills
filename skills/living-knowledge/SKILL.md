@@ -2,7 +2,7 @@
 name: living-knowledge
 description: 调查真实工程项目的需求、信息需要、数据资源、方案、流程和关系，按 Living Contract 4 构筑或增量修订可追溯 Knowledge，验证、同步并回读。
 metadata:
-  version: "0.4.0-rc.1"
+  version: "0.5.0"
   bundle: "living-skills"
   living-knowledge-contract: "4"
   living-sync-protocol: "1"
@@ -10,11 +10,20 @@ metadata:
 
 # Living Knowledge · Contract 4
 
+## 构筑的目的、范围与停止（First Release）
+
+1. 开始前用 `project_get_context` 读取项目目的与当前目标（属于用户，Agent 不修改）。询问用户这次想理解什么，可多选或自由描述，例如整体了解项目、某项功能如何实现、准备修改的部分、成果是否符合预期。用户跳过或无法回答时做完整基础构筑；不强迫回答。
+2. 资料只限用户指定的项目工作目录：代码、文档、未提交文件、Git 历史与 `.living/` 记录。Git 不是必须条件：有 Git 时优先引用固定 Commit 的文件和行；没有 Git 或资料未提交时，用 `local` 来源（`path`、`access_scope`、`sha256`、`checked_at`）。不读取其他目录、个人目录、其他项目或历史会话；需要时请用户提供并说明用途。
+3. 完整基础构筑覆盖 Living 三个阅读空间所需的认知：项目概览（目的与背景、整体情况、主要能力与成果）、工程成果（实际实现、验证、预期与现实的差距、未确认部分）、系统实现（系统结构、运行机制、功能与实现、横向设计及其取舍）。完整不等于逐项穷尽：按项目情况和用户目的决定广度、深度与停止条件，在 Run 的范围、`sources_consulted` 与 `unresolved` 中写明调查了什么、没调查什么、还有哪些未知。
+4. Requirement 表达有独立工程意义的要求；一个 Requirement 默认对应一个当前完整 Solution；Solution 内部的算法和处理步骤不无理由拆成多个 Solution，也不为页面组织复制 Solution。设计理由只写有依据的；从实现推导出的倾向要写明是推导，不写成用户的决定。
+5. 项目变化后的更新：先读取已有知识与 baseline，再比较当前资料，只新增或修订受影响的对象，不重建全部；未重新调查的部分不假装已覆盖。增量调查可以参考 Git diff，但不依赖 Git；没有代码变化的认知深化同样可以更新。
+6. 构筑完成后向用户报告范围、结果与未知，询问是否同步。只有用户明确同意后才调用 `project_sync_records`；被拒绝或失败时 Living 上次成功的内容保持不变。
+
 以 `project_get_record_contract(part: "knowledge")` 返回的 Schema、布局和规则为权威。读取 `project_get_context`、`project_get_knowledge` 及其 baseline，核对本地作者目录的绑定与草稿状态。已有对象以稳定 ID 复用，比较语义后只修订相关对象。旧项目或原型可提供查找线索，重新核对原始产品入口、源代码、文档、数据和测试。
 
 ## 调查与建模
 
-- 先记录仓库真实状态，优先读取固定 Git 对象。用 `living-records run start <slug> --goal <目的>` 建一次有范围的 Construction Run。独立作者目录加 `--repository <真实检出>`，保留真正调查的分支、提交和工作区状态。检查候选来源与范围，保留 `sources_consulted` 与 `unresolved`。模型身份未获可靠声明时保持 Unknown。
+- 先记录工作目录的真实状态：有 Git 时记录分支、HEAD 与工作区是否有未提交修改，优先读取固定 Git 对象；没有 Git 时记录目录与读取时间。用 `living-records run start <slug> --goal <目的>` 建一次有范围的 Construction Run。独立作者目录加 `--repository <真实检出>`，保留真正调查的分支、提交和工作区状态。检查候选来源与范围，保留 `sources_consulted` 与 `unresolved`。模型身份未获可靠声明时保持 Unknown。
 - 先找用户面向的任务或约束。以正式入口、产品资料或用户陈述支持 Requirement。保存真实问题及预期，区分典型使用、测试定义、历史执行及建议，保留稳定局部 Scenario ID。
 - 对每个任务独立分析 InformationNeed。确认必需、条件性和质量需要，记录条件及业务充分性仍有哪些未知。以实际内容、粒度、覆盖、角色和来源描述 Resource。可追溯样例按数据集版本、包内成员和记录键或区间定位；仅保存获准的短摘录。
 - 分别查业务映射、实现范围、选用依据和运行用途。映射仅用有据的 maps_to，真实用途用 uses；章节总结、画像等材料是否映射由业务需要决定。每个关系和局部声明有自己的断言。检查资源的独立用途及配置角色。依据不足的当前选择或部署范围留空。
@@ -39,6 +48,6 @@ metadata:
 
 按任务列出场景、预期、信息需要、业务映射、方案和用途、已知范围、未知及来源。检查直接成员、所有端点、未映射需要、不可达步骤和真实终点。记录实际调查内容后执行 `run finish`。
 
-运行 `living-records validate`，再用 `bundle --base-file <baseline> --knowledge-contract 4 --out <文件>` 打包。按 `project_validate_records` 接口传项目、记录、知识、Run、附件，检查整批及逐项结果。仅在用户授权的隔离范围，用同内容和幂等键调用 `project_sync_records`。成功回执用 `apply-receipt` 写入作者目录；超时重试保留幂等键。冲突后从最新完整对象重读、协调并重新 Validate。
+运行 `living-records validate`，再用 `bundle --base-file <baseline> --knowledge-contract 4 --out <文件>` 打包。按 `project_validate_records` 接口传项目、记录、知识、Run、附件，检查整批及逐项结果。用户明确同意同步后，用同内容和幂等键调用 `project_sync_records`。成功回执用 `apply-receipt` 写入作者目录；超时重试保留幂等键。冲突后从最新完整对象重读、协调并重新 Validate。
 
 用 `project_get_knowledge` 回读当前内容、精确历史版本、Run 和断言，核对实际写入；用 `project_get_pilot_projection` 对照两个阅读层的业务映射、用途、终点与未知。提交成功只证明 Living 接受并保存这些声明。报告调查缺口、可复核来源与实际同步结果。

@@ -1,3 +1,12 @@
+# 0.5.0 — 2026-11-29
+
+- 面向 Living First Release 公开服务（`living.mode: public`）：项目由用户在网页创建，Agent 通过项目令牌连接；本地 RC / production 环境沿用同一流程。
+- `living-init`：改为连接用户已创建的项目，不再由 Agent 创建项目或使用独立作者目录；令牌不得写入项目。
+- `living-knowledge`：新增「构筑的目的、范围与停止」：开始时询问理解目的，跳过时完整基础构筑；资料只限用户指定的项目工作目录（代码、文档、未提交文件、Git 历史、`.living/`），Git 不是必须条件；覆盖三个阅读空间所需认知；更新只修订受影响对象；同步须用户明确同意。
+- `living-records`：`living-records` 命令改为 Bootstrap 返回的 Living Agent 客户端命令。
+- 要求不变：Contract 4、工程记录 1 / 结构化 Verification 2、同步协议 1。
+- 验证：`node scripts/build-manifest.mjs --check`；Living `feature/first-release` 的 Bootstrap 安装测试与隔离公开服务上的真实构筑（结果见 Living `docs/FIRST-RELEASE.md`）。
+
 # 0.4.0-rc.1
 
 - 面向隔离 Living Beta 0.3 RC，要求知识 Contract 4，支持工程记录 1 和结构化 Verification 2。

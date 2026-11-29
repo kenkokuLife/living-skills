@@ -2,7 +2,7 @@
 name: living-records
 description: 在接入了 Living 的工程项目中，把正常开发过程里值得长期保留的工程认知（测试观察、验证、工程问题、设计决策、研究假设、完成的成果）写成 `.living/records/` 中的结构化记录，并在用户明确要求时增量同步到 Living。适用于「把这次测试记下来」「记录这个问题 / 假设」「把最近的工程记录 MCP 连携到 Living」。不用于每句话都生成记录、不自动同步、不生成完整三层图、不替用户做决定。
 metadata:
-  version: "0.4.0-rc.1"
+  version: "0.5.0"
   bundle: "living-skills"
   living-record-contract: "1"
   living-knowledge-contract: "4"
@@ -28,7 +28,7 @@ metadata:
 
 - 工程项目已由 Living 创建并取得 Project ID（`prj_…`，或演示项目 `demo_…`）。**Project ID 由 Living 生成，Agent 不得自行生成。**
 - 可用的 Living MCP 工具：`project_get_context`、`project_get_record_contract`、`project_validate_records`、`project_sync_records`。
-- 本地辅助命令 `living-records` 使用 living-init 已确认的同一 Beta 0.3 RC 检出。绑定目录内执行，或加 `--dir <作者目录>`。
+- 本地辅助命令 `living-records` 即 `project_get_bootstrap` 返回的 `commands.records_cli`（Living Agent 客户端的 `records` 命令）。在项目根目录执行，或加 `--dir <项目目录>`。
 
 ## 初始化（每个工程项目一次）
 
@@ -101,5 +101,5 @@ metadata:
 
 ## 兼容策略
 
-- 本 Skill 属于 `living-skills` 0.4.0-rc.1，适用于记录 `schema_version` 1、结构化 Verification 2 与同步协议 1。`project_get_record_contract` 返回 Living 实际支持的版本与 JSON Schema（权威定义，本仓库不复制）。字段只做向后兼容的可选扩展；不兼容变化会提升版本号，并由 Living 固定新的 Skills 版本。
+- 本 Skill 属于 `living-skills` 0.5.0，适用于记录 `schema_version` 1、结构化 Verification 2 与同步协议 1。`project_get_record_contract` 返回 Living 实际支持的版本与 JSON Schema（权威定义，本仓库不复制）。字段只做向后兼容的可选扩展；不兼容变化会提升版本号，并由 Living 固定新的 Skills 版本。
 - 同步协议不依赖服务端文件路径：将来 Living 改为远程 HTTP MCP 时，本 Skill 的步骤不变，只是 MCP 配置不同。
