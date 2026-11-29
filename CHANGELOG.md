@@ -1,3 +1,9 @@
+# 0.5.1 — 2026-11-30
+
+- `living-knowledge`：新增「工程认知综合（engineering index）」：在 Knowledge 与记录同步后写 `.living/engineering-index.json`，用 `living-records index check` 在本地核对摘录，再用 `project_validate_engineering_index` / `project_sync_engineering_index` 校验与同步；无 Git 时引用带摘录证据的记录。
+- `living-records knowledge new` 在 Contract 4 项目中生成 Contract 4 骨架（需要 Living First Release 的客户端）。
+- 要求不变。
+
 # 0.5.0 — 2026-11-29
 
 - 面向 Living First Release 公开服务（`living.mode: public`）：项目由用户在网页创建，Agent 通过项目令牌连接；本地 RC / production 环境沿用同一流程。

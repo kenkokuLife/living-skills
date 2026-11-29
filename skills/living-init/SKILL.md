@@ -2,7 +2,7 @@
 name: living-init
 description: 把当前工程项目目录连接到用户在 Living 网页中创建的项目：确认服务与项目，安装固定版本的 Living Skills，初始化 .living/ 并核对绑定。适用于「初始化当前项目的 Living」「把这个项目接入 Living」。不创建项目、不构筑、不同步。
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
   bundle: "living-skills"
   living-bootstrap-version: "1"
   living-record-contract: "1"

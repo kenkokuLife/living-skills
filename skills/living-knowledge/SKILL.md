@@ -2,7 +2,7 @@
 name: living-knowledge
 description: 调查真实工程项目的需求、信息需要、数据资源、方案、流程和关系，按 Living Contract 4 构筑或增量修订可追溯 Knowledge，验证、同步并回读。
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
   bundle: "living-skills"
   living-knowledge-contract: "4"
   living-sync-protocol: "1"
@@ -20,6 +20,16 @@ metadata:
 6. 构筑完成后向用户报告范围、结果与未知，询问是否同步。只有用户明确同意后才调用 `project_sync_records`；被拒绝或失败时 Living 上次成功的内容保持不变。
 
 以 `project_get_record_contract(part: "knowledge")` 返回的 Schema、布局和规则为权威。读取 `project_get_context`、`project_get_knowledge` 及其 baseline，核对本地作者目录的绑定与草稿状态。已有对象以稳定 ID 复用，比较语义后只修订相关对象。旧项目或原型可提供查找线索，重新核对原始产品入口、源代码、文档、数据和测试。
+
+## 工程认知综合（engineering index）
+
+Knowledge 与记录同步成功后，为三个阅读空间写项目的综合认知：系统是什么、主要组成与依赖、运行机制、各工程领域的现状与限制、已取得的成果、值得现在确认的事项。
+
+1. 读 `project_get_record_contract(part: "engineering_index")` 的 Schema 与规则。用 `living-records index new` 生成 `.living/engineering-index.json` 骨架（已有时直接修订）。
+2. 按规则只写有依据的内容：每条陈述引用项目固定 Commit 的文件、行与逐字摘录，或已同步的工程记录（`record_refs`）。没有 Git 或资料未提交时，先把读到的内容写成带 inline 摘录证据的记录并同步，再引用记录。`prepared.status` 保持 `candidate`；`experiences` 保持 `null`。
+3. 先写当前实际设计，区分已实现、已验证、推断与未知；产品目标不写成成果；工程领域使用开发者熟悉的名称，后续构筑沿用。
+4. 运行 `living-records index check --out <文件>`（在本地 Git 历史中逐条核对摘录），再调用 `project_validate_engineering_index`。用户同意同步后调用 `project_sync_engineering_index`。被拒绝时 Living 保留上一次的综合认知；按 `checks` 修正后重试。
+5. 之后 Knowledge 或记录变化时，Living 会把综合认知标为可能过期；更新时修订受影响的部分并重新同步。
 
 ## 调查与建模
 
