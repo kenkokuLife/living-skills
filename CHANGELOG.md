@@ -1,3 +1,10 @@
+# 0.5.4 — 2026-12-01（candidate，未打 tag）
+
+- 配合 Living First Release 第二次人工验收后的产品设计对齐（Living `docs/FIRST-RELEASE.md` §13）。需要同一轮的 Living 客户端与服务（`living.engineering-index/1` 新增的可选部分、`living-records guide --print`、`index check` 的 `notes`）。
+- `living-init`（AX-18）：Living 工作规范只写在 AGENTS.md，所有 Agent 共用；Claude Code 通过 CLAUDE.md 的 `@AGENTS.md` 读取（没有 CLAUDE.md 时新建，已有自己规则时只追加带标记的导入）；AGENTS.md 有用户自己的规则而 CLAUDE.md 未导入时由用户决定；权限检查拒绝 `guide` 命令时改用 `--print` + Agent 的编辑工具，不重试、不绕过。
+- `living-knowledge`：能从项目目的判断工程重点时直接按它调查，方向不清楚时才询问，不阻塞构筑；新增 `intent.reading`（项目目的的阅读表达，不改变原意）、`results.goals`（目标与现实）、`design.areas`（横向系统设计：先写当前设计，再写理由、限制与审视）、`architecture.flows` 的场景名；Capability 的分组原则（辅助功能归入主要能力，产品价值目标不写成缺少的功能）；效果只说明验证到的范围；工程关注区分「识别」与「当前推荐」（`goal_relation`、`area`）；增量构筑时同一事实在各处一起更新，按 `index check` 的 `notes` 检查标签与引用。
+- 要求不变：Contract 4、工程记录 1 / 结构化 Verification 2、同步协议 1。
+
 # 0.5.3 — 2026-11-30
 
 - 配合 Living First Release 第一次人工验收的修正（Living `docs/FIRST-RELEASE.md` §12）。

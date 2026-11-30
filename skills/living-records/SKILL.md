@@ -2,7 +2,7 @@
 name: living-records
 description: 在接入了 Living 的工程项目中，把正常开发过程里值得长期保留的工程认知（测试观察、验证、工程问题、设计决策、研究假设、完成的成果）写成 `.living/records/` 中的结构化记录，并在用户明确要求时增量同步到 Living。适用于「把这次测试记下来」「记录这个问题 / 假设」「把最近的工程记录 MCP 连携到 Living」。不用于每句话都生成记录、不自动同步、不生成完整三层图、不替用户做决定。
 metadata:
-  version: "0.5.3"
+  version: "0.5.4"
   bundle: "living-skills"
   living-record-contract: "1"
   living-knowledge-contract: "4"
