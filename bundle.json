@@ -1,6 +1,6 @@
 {
   "name": "living-skills",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "repository": "https://github.com/kenkokuLife/living-skills",
   "requires": {
     "living_bootstrap": [

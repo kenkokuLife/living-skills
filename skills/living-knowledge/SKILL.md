@@ -2,7 +2,7 @@
 name: living-knowledge
 description: 调查真实工程项目的需求、信息需要、数据资源、方案、流程和关系，按 Living Contract 4 构筑或增量修订可追溯 Knowledge，验证、同步并回读。
 metadata:
-  version: "0.5.2"
+  version: "0.5.3"
   bundle: "living-skills"
   living-knowledge-contract: "4"
   living-sync-protocol: "1"
@@ -14,12 +14,15 @@ metadata:
 
 ## 构筑的目的、范围与停止（First Release）
 
+构筑是用户主动发起的第三阶段（初始化见 living-init）：用户说「请根据当前项目目的，构筑或更新 Living 的工程认知」之类的话时才开始。前提是项目已经初始化（`.living/project.json` 存在）并且能从 Living 读到项目目的；读不到时停止并说明，不凭本地资料自行开始，也不写替代的工程说明。用户在指令中要求完成后同步时，这就是同步的授权，不必再问一次。
+
 1. 开始前用 `project_get_context` 读取项目目的与当前目标（属于用户，Agent 不修改）。询问用户这次想理解什么，可多选或自由描述，例如整体了解项目、某项功能如何实现、准备修改的部分、成果是否符合预期。用户跳过或无法回答时做完整基础构筑；不强迫回答。
 2. 资料只限用户指定的项目工作目录：代码、文档、未提交文件、Git 历史与 `.living/` 记录。Git 不是必须条件：有 Git 时优先引用固定 Commit 的文件和行；没有 Git 或资料未提交时，用 `local` 来源（`path`、`access_scope`、`sha256`、`checked_at`）。不读取其他目录、个人目录、其他项目或历史会话；需要时请用户提供并说明用途。
 3. 完整基础构筑覆盖 Living 三个阅读空间所需的认知：项目概览（目的与背景、整体情况、主要能力与成果）、工程成果（实际实现、验证、预期与现实的差距、未确认部分）、系统实现（系统结构、运行机制、功能与实现、横向设计及其取舍）。完整不等于逐项穷尽：按项目情况和用户目的决定广度、深度与停止条件，在 Run 的范围、`sources_consulted` 与 `unresolved` 中写明调查了什么、没调查什么、还有哪些未知。
 4. Requirement 表达有独立工程意义的要求；一个 Requirement 默认对应一个当前完整 Solution；Solution 内部的算法和处理步骤不无理由拆成多个 Solution，也不为页面组织复制 Solution。设计理由只写有依据的；从实现推导出的倾向要写明是推导，不写成用户的决定。
 5. 项目变化后的更新：先读取已有知识与 baseline，再比较当前资料，只新增或修订受影响的对象，不重建全部；未重新调查的部分不假装已覆盖。增量调查可以参考 Git diff，但不依赖 Git；没有代码变化的认知深化同样可以更新。
-6. 构筑完成后向用户报告范围、结果与未知，询问是否同步。只有用户明确同意后才调用 `project_sync_records`；被拒绝或失败时 Living 上次成功的内容保持不变。
+6. 构筑完成后向用户报告范围、结果与未知。用户的构筑指令已经要求同步时直接同步；否则询问是否同步，只有用户明确同意后才调用 `project_sync_records`。被拒绝或失败时 Living 上次成功的内容保持不变。
+7. 日常工程记录（living-records）是构筑的重要依据：先读 `.living/records/` 中自上次构筑以来的记录，再决定要重新调查什么。
 
 以 `project_get_record_contract(part: "knowledge")` 返回的 Schema、布局和规则为权威。读取 `project_get_context`、`project_get_knowledge` 及其 baseline，核对本地作者目录的绑定与草稿状态。已有对象以稳定 ID 复用，比较语义后只修订相关对象。旧项目或原型可提供查找线索，重新核对原始产品入口、源代码、文档、数据和测试。
 
@@ -30,6 +33,9 @@ Knowledge 与记录同步成功后，为三个阅读空间写项目的综合认�
 1. 读 `project_get_record_contract(part: "engineering_index")` 的 Schema 与规则。用 `living-records index new` 生成 `.living/engineering-index.json` 骨架（已有时直接修订）。
 2. 按规则只写有依据的内容：每条陈述引用项目固定 Commit 的文件、行与逐字摘录，或已同步的工程记录（`record_refs`）。没有 Git 或资料未提交时，先把读到的内容写成带 inline 摘录证据的记录并同步，再引用记录。`prepared.status` 保持 `candidate`；`experiences` 保持 `null`。
 3. 先写当前实际设计，区分已实现、已验证、推断与未知；产品目标不写成成果；工程领域使用开发者熟悉的名称，后续构筑沿用。
+   - **capabilities**（项目概览）：2–6 项「使用这个系统的人现在能做什么」，用使用者的话、保持一致的抽象层次；不是需求列表，不写组件、API、MCP 工具、初始化或保护机制，也不写计划。有限制时写 `limited` 并写明限制；用 `requirement_ids` / `solution_ids` 链接实现它的对象。项目目的中期望、但现在做不到的写进 `not_available`（那是目标，不是能力）。每一项都以当前系统的证据为依据；旧版本或以前的人工 Review 中出现过的能力不默认仍然成立。
+   - **results**（工程成果）：项目实际产出了什么。每项写性质（系统设计、系统实现、研究结论、数据与产物、运行与部署、候选实现、隔离实验）、摘要、与项目目的的关系、实际效果及其证明方式（`effect.status`：verified / partially_verified / observed / not_verified，附来源）、适用范围与限制、作为详细依据的 `knowledge_ids`。需求本身不是成果；测试数量或对象数量不是产品价值；局部技术验证不等于整体产品效果成立。被否定的方案只有在这个结论本身是重要研究成果时才写成成果。`results.gaps` 写目标与现实的差距、已实现未验证、期望中未实现与证据不足的内容。资料不足时留空（null），不硬写。
+   - 更新时沿用已有的 ID、能力与成果的表述、工程领域名称，只修订受变化影响的部分。
 4. 运行 `living-records index check --out <文件>`（在本地 Git 历史中逐条核对摘录），再调用 `project_validate_engineering_index`。用户同意同步后调用 `project_sync_engineering_index`。被拒绝时 Living 保留上一次的综合认知；按 `checks` 修正后重试。
 5. 之后 Knowledge 或记录变化时，Living 会把综合认知标为可能过期；更新时修订受影响的部分并重新同步。
 

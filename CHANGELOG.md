@@ -1,3 +1,11 @@
+# 0.5.3 — 2026-11-30
+
+- 配合 Living First Release 第一次人工验收的修正（Living `docs/FIRST-RELEASE.md` §12）。
+- `living-init`：只做初始化（第一阶段），完成后停止并给出构筑指令；先检查环境与访问，沙箱阻止网络（含 127.0.0.1）、`~/.living` 或 `.agents/` 写入时用 Agent 正常的审批方式请求批准；接入失败时不生成替代的工程认知草稿、不修改用户文档、不在未读取项目目的时构筑；用 `living-records guide` 在 AGENTS.md / CLAUDE.md 中写入带标记、可重复的 Living 工作规范。
+- `living-knowledge`：构筑是用户主动发起的第三阶段；指令中要求同步即为授权；先读日常工程记录；工程认知综合新增 `capabilities`（使用者现在能做什么）与 `results`（实际成果、效果、限制与差距）的写法；更新时沿用已有表述与领域名称。
+- `living-records`：日常工程记录的范围与边界。
+- 需要 Living First Release 的客户端（`living-records guide`，验证后的初始化报告）。要求不变：Contract 4、工程记录 1 / 结构化 Verification 2、同步协议 1。
+
 # 0.5.2 — 2026-11-30
 
 - 配合 Living First Release 的「一条提示词接入」：用户从网页复制含一次性接入码的提示词，Agent 按 Living 公开接入说明下载客户端并执行 `living-agent.mjs connect`，令牌保存在用户的 `~/.living/credentials.json`，不出现在提示词、命令、项目或 MCP 配置中。
