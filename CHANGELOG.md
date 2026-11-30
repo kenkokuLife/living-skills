@@ -4,6 +4,7 @@
 - `living-init`：只做初始化（第一阶段），完成后停止并给出构筑指令；先检查环境与访问，沙箱阻止网络（含 127.0.0.1）、`~/.living` 或 `.agents/` 写入时用 Agent 正常的审批方式请求批准；接入失败时不生成替代的工程认知草稿、不修改用户文档、不在未读取项目目的时构筑；用 `living-records guide` 在 AGENTS.md / CLAUDE.md 中写入带标记、可重复的 Living 工作规范。
 - `living-knowledge`：构筑是用户主动发起的第三阶段；指令中要求同步即为授权；先读日常工程记录；工程认知综合新增 `capabilities`（使用者现在能做什么）与 `results`（实际成果、效果、限制与差距）的写法；更新时沿用已有表述与领域名称。
 - `living-records`：日常工程记录的范围与边界。
+- 项目自己的规则优先：项目要求记录每次工作（例如 CHANGELOG）时照项目规则做并在汇报中说明；Living 本身不需要修改这些文件。
 - 需要 Living First Release 的客户端（`living-records guide`，验证后的初始化报告）。要求不变：Contract 4、工程记录 1 / 结构化 Verification 2、同步协议 1。
 
 # 0.5.2 — 2026-11-30

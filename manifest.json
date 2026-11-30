@@ -34,8 +34,8 @@
         {
           "path": "skills/living-init/SKILL.md",
           "install_as": "SKILL.md",
-          "sha256": "ac32ece677c049029be316e3fdbac4026add2f94cb82cccbd5ae7c6af3e04ef0",
-          "bytes": 5749
+          "sha256": "e9ad6dfe775b0b48fbe1cd3c6dfe4ec0420a0c471e3475b084883abb36f0123b",
+          "bytes": 5993
         }
       ]
     },
@@ -58,8 +58,8 @@
         {
           "path": "skills/living-records/SKILL.md",
           "install_as": "SKILL.md",
-          "sha256": "8aa24431e5d61099d45f5e1fb0e05d29026ef34070da35c928019894ab0dec1f",
-          "bytes": 10867
+          "sha256": "661cfc717f1a1c22eb9ff4b08be7198b7736dfebc74471d27ffecb43de4135b0",
+          "bytes": 10970
         }
       ]
     }
