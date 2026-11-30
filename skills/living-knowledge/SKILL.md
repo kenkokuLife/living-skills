@@ -2,13 +2,15 @@
 name: living-knowledge
 description: 调查真实工程项目的需求、信息需要、数据资源、方案、流程和关系，按 Living Contract 4 构筑或增量修订可追溯 Knowledge，验证、同步并回读。
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
   bundle: "living-skills"
   living-knowledge-contract: "4"
   living-sync-protocol: "1"
 ---
 
 # Living Knowledge · Contract 4
+
+没有 Living MCP 工具的会话（例如按接入提示词首次接入，或 Agent 不支持 MCP）：每个 `project_*` 工具都可以用 `living-records call <工具名> --json '<参数 JSON>'` 调用，参数和结果与 MCP 相同；大载荷用 `--input <文件>`（例如 `bundle --out` 的输出），同步再加 `--json '{"user_requested":true}'`。`project_id` 默认取 `.living/project.json`。令牌由客户端从用户的凭证文件读取，不出现在命令中。
 
 ## 构筑的目的、范围与停止（First Release）
 

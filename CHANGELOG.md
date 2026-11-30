@@ -1,3 +1,11 @@
+# 0.5.2 — 2026-11-30
+
+- 配合 Living First Release 的「一条提示词接入」：用户从网页复制含一次性接入码的提示词，Agent 按 Living 公开接入说明下载客户端并执行 `living-agent.mjs connect`，令牌保存在用户的 `~/.living/credentials.json`，不出现在提示词、命令、项目或 MCP 配置中。
+- 三个 Skill 说明：没有 Living MCP 工具的会话用 `living-records call <工具名>` 调用同名工具（参数与结果相同），因此不支持 MCP 的 Agent、或首次接入时尚未配置 MCP 的会话也能完成初始化、构筑和同步。
+- `living-init`：前提改为接入提示词或已配置的 Living MCP；同一会话可直接读取新安装的 SKILL.md 继续；不覆盖已有 MCP 配置，修改全局配置前先征得用户同意。
+- 安装目标增加 `other`（任何能运行命令的 Agent，使用 `.agents/skills`）。
+- 要求不变：Contract 4、工程记录 1 / 结构化 Verification 2、同步协议 1。
+
 # 0.5.1 — 2026-11-30
 
 - `living-knowledge`：新增「工程认知综合（engineering index）」：在 Knowledge 与记录同步后写 `.living/engineering-index.json`，用 `living-records index check` 在本地核对摘录，再用 `project_validate_engineering_index` / `project_sync_engineering_index` 校验与同步；无 Git 时引用带摘录证据的记录。

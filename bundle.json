@@ -1,6 +1,6 @@
 {
   "name": "living-skills",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "repository": "https://github.com/kenkokuLife/living-skills",
   "requires": {
     "living_bootstrap": [
@@ -22,6 +22,7 @@
   },
   "install_targets": {
     "claude-code": ".claude/skills",
-    "codex": ".agents/skills"
+    "codex": ".agents/skills",
+    "other": ".agents/skills"
   }
 }

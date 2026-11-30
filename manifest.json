@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "bundle": "living-skills",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "repository": "https://github.com/kenkokuLife/living-skills",
   "requires": {
     "living_bootstrap": [
@@ -23,42 +23,43 @@
   },
   "install_targets": {
     "claude-code": ".claude/skills",
-    "codex": ".agents/skills"
+    "codex": ".agents/skills",
+    "other": ".agents/skills"
   },
   "skills": [
     {
       "name": "living-init",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "files": [
         {
           "path": "skills/living-init/SKILL.md",
           "install_as": "SKILL.md",
-          "sha256": "c47d86ff229cd104438cc7c0578ca1c359f6db327c9058c835a80fce01901856",
-          "bytes": 2699
+          "sha256": "8336bc63ad053d22a20d2b01deb2b314834cfa680aada841530f1fbf162024b2",
+          "bytes": 3650
         }
       ]
     },
     {
       "name": "living-knowledge",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "files": [
         {
           "path": "skills/living-knowledge/SKILL.md",
           "install_as": "SKILL.md",
-          "sha256": "7ff1609452e93985cf937bdd0d0c7d3076f907e9228d5ae7f841c5bcf8bf2b09",
-          "bytes": 10710
+          "sha256": "8ec0047fedf2f932e51d58389aff8f6f257cdc68a387163479b2c80790ede806",
+          "bytes": 11196
         }
       ]
     },
     {
       "name": "living-records",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "files": [
         {
           "path": "skills/living-records/SKILL.md",
           "install_as": "SKILL.md",
-          "sha256": "be45cfdc63cea96ec8bbb5e8a1bce794a705f1925d35f8aad98e6d37c53c90c9",
-          "bytes": 9671
+          "sha256": "73b9623b65554abf86ea1a8a6425e1d0b94b9db593efaae72c6bcb6981fc91f9",
+          "bytes": 10229
         }
       ]
     }
