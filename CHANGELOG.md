@@ -1,3 +1,9 @@
+# 0.5.5 — 2026-12-06（candidate，未打 tag）
+
+- `living-knowledge` 明确首次构筑的整体范围、目的重点与未知。既有草稿和文档是线索，重要事实以当前来源核对。
+- 综合前后核对三个阅读空间；整体解读与架构概述分别表达，允许诚实的部分交付。
+- 对关键 Flow 抽查实际终点、提前返回和被跳过的步骤。沿用 Contract 4 和同一套跨 Agent 技能。
+
 # 0.5.4 — 2026-12-01（candidate，未打 tag）
 
 - 配合 Living First Release 第二次人工验收后的产品设计对齐（Living `docs/FIRST-RELEASE.md` §13）。需要同一轮的 Living 客户端与服务（`living.engineering-index/1` 新增的可选部分、`living-records guide --print`、`index check` 的 `notes`）。
